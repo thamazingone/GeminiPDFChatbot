@@ -1,0 +1,9 @@
+streamlit #for creating UI
+google #google gemini pro sathi
+python-dotenv # environment variables sathi
+langchain #pdf samjun ghenyasathi and llm sathi 
+PyPDF2 #pdf load karun samjun ghenyasathi
+faiss-cpu #kami files ahet so faiss-cpu ghetla, faiss-gpu hi ghetu shakto. 
+langchain_google_genai #lanchain sobat google genai che models access karu shakto
+
+
