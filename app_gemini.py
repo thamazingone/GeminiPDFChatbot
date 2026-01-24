@@ -6,7 +6,7 @@ from langchain_google_genai import GoogleGenerativeAIEmbeddings
 import google.generativeai as genai
 from langchain_community.vectorstores import FAISS
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain.chains import load_qa_chain
+from langchain.chains.question_answering import load_qa_chain
 from langchain.prompts import PromptTemplate
 from dotenv import load_dotenv
 import os
@@ -29,7 +29,7 @@ def load_pdf(pdf_docs):
 
 def get_text_chunks(text):
     #text splitter use karun text chunks madhe split karaycha
-    text_splitter = RecursiveCharacterTextSplitter(chunk_size=10000, chunk_overlap=1000)
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size=1500, chunk_overlap=100)
     chunks = text_splitter.split_text(text)
     return chunks
 
@@ -47,7 +47,7 @@ def get_qa_chain():
     Context: {context} \n\n\n
     Answer:
     """
-    model = ChatGoogleGenerativeAI(model="gemini-2.5-flash-image", temperature=0.3) #Gemini Pro model use karaycha and temperature set karaycha
+    model = ChatGoogleGenerativeAI(model="gemini-2.5-flash-image", temperature=0.3,transport="rest") #Gemini Pro model use karaycha and temperature set karaycha
     prompt = PromptTemplate(template=prompt_template, input_variables=["question", "context"])
     chain = load_qa_chain(model,chain_type="stuff", prompt=prompt) #QA chain load karaycha with specified model and prompt
     return chain
